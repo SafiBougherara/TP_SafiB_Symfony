@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}SymfonyPress{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>📰</text></svg>">
+        
+        <!-- Pico.css : Framework minimaliste -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+        
+        <style>
+            :root { --pico-font-size: 100%; --pico-primary: #3949ab; }
+            nav ul li strong { font-size: 1.5rem; }
+        </style>
+
+        {% block stylesheets %}{% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        <header class="container">
+            <nav>
+                <ul>
+                    <li><strong><a href="{{ path('app_article_index') }}" class="contrast">SymfonyPress</a></strong></li>
+                </ul>
+                <ul>
+                    <li><a href="{{ path('app_article_index') }}">Articles</a></li>
+                    {% if app.user %}
+                        <li><a href="{{ path('app_article_new') }}" role="button">Créer un article</a></li>
+                        <li><a href="{{ path('app_logout') }}" class="secondary">Déconnexion</a></li>
+                    {% else %}
+                        <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                        <li><a href="{{ path('app_register') }}" role="button">Inscription</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </header>
+
+        <main class="container">
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="container">
+            <small>
+                {% if app.user %}
+                    Connecté en tant que {{ app.user.email }}
+                {% else %}
+                    Non connecté
+                {% endif %}
+            </small>
+        </footer>
+    </body>
+</html>
