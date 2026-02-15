@@ -41,6 +41,11 @@ Le projet respecte l'ensemble du cahier des charges :
 6.  🎨 **Design (Bonus)** :
     *   Intégration de **Pico.css** pour un design propre, responsive et minimaliste.
 
+7.  🖼️ **Upload d'images (Bonus A)** :
+    *   Possibilité d'ajouter une image de couverture lors de la création/modification d'un article.
+    *   Affichage des miniatures en liste et image complète en détail.
+
+
 ---
 
 ## 🛠️ Installation & Configuration
@@ -53,7 +58,7 @@ Le projet respecte l'ensemble du cahier des charges :
 
 ### 2. Récupérer le projet
 ```bash
-git clone 
+git clone https://github.com/SafiBougherara/TP_SafiB_Symfony.git
 cd TP_SafiB_Symfony
 ```
 

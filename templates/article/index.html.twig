@@ -9,6 +9,7 @@
         <thead>
             <tr>
                 <th>Id</th>
+                <th>Image</th>
                 <th>Title</th>
                 <th>Content</th>
                 <th>CreatedAt</th>
@@ -20,6 +21,13 @@
         {% for article in articles %}
             <tr>
                 <td>{{ article.id }}</td>
+                <td>
+                    {% if article.imageFilename %}
+                        <img src="{{ asset('uploads/images/' ~ article.imageFilename) }}" alt="Image de {{ article.title }}" style="max-width: 50px; max-height: 50px; object-fit: cover;">
+                    {% else %}
+                        <small>Pas d'image</small>
+                    {% endif %}
+                </td>
                 <td>{{ article.title }}</td>
                 <td>{{ article.content }}</td>
                 <td>{{ article.createdAt ? article.createdAt|date('Y-m-d H:i:s') : '' }}</td>

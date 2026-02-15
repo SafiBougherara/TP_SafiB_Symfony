@@ -32,7 +32,8 @@ class Article
     #[ORM\JoinColumn(nullable: false)]
     private ?User $author = null;
 
-
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $imageFilename = null;
 
     public function getId(): ?int
     {
@@ -83,6 +84,18 @@ class Article
     public function setAuthor(?User $author): static
     {
         $this->author = $author;
+
+        return $this;
+    }
+
+    public function getImageFilename(): ?string
+    {
+        return $this->imageFilename;
+    }
+
+    public function setImageFilename(?string $imageFilename): static
+    {
+        $this->imageFilename = $imageFilename;
 
         return $this;
     }
